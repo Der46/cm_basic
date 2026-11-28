@@ -171,6 +171,32 @@
   .panel .seq p.note { margin-top: 8px; font-size: 13px; color: var(--muted); }
   .seq .num { color: var(--text); white-space: nowrap; }
 
+  /* 建議序列表 */
+  .seqs { margin-top: 48px; }
+  .seqs-title { font-size: 22px; font-weight: 600; line-height: 1.4; }
+  .seqs-intro { margin-top: 4px; font-size: 15px; color: var(--text-2); }
+  .rule {
+    margin-top: 16px; padding: 12px 16px; border-radius: 12px;
+    background: var(--accent-soft); color: var(--text); font-size: 15px;
+    border: 1px solid rgba(148, 72, 10, 0.2);
+  }
+  .group { margin: 32px 0 12px; font-size: 16px; font-weight: 600; color: var(--text-2); }
+  .plans { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; align-items: start; }
+  .plan { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); padding: 20px; }
+  .plan-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .plan-head h5 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.5; }
+  .badge { font-size: 12px; line-height: 16px; padding: 2px 6px; border-radius: 4px; background: var(--raised); color: var(--text-2); }
+  .badge.best { background: var(--accent-soft); color: var(--accent-ink); }
+  .plan-sub { margin-top: 2px; font-size: 13px; color: var(--muted); }
+  .plan table { margin-top: 12px; width: 100%; border-collapse: collapse; font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 14px; }
+  .plan th { font-family: var(--sans); font-weight: 500; font-size: 12px; color: var(--muted); text-align: right; padding: 6px 0; border-bottom: 1px solid var(--line-strong); }
+  .plan td { text-align: right; padding: 6px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .plan th:first-child, .plan td:first-child { text-align: left; }
+  .plan td.x { color: var(--muted); text-align: center; width: 24px; }
+  .plan td.sub { color: var(--text-2); }
+  .plan tfoot td { border-bottom: 0; padding-top: 10px; font-weight: 500; color: var(--text); }
+  .plan tfoot td:first-child { font-family: var(--sans); font-size: 13px; color: var(--muted); font-weight: 400; }
+
   /* 清單建議表 */
   .tiers { margin-top: 16px; width: 100%; border-collapse: collapse; font-size: 15px; }
   .tiers th { text-align: left; font-weight: 500; font-size: 13px; color: var(--muted); padding: 8px 0; border-bottom: 1px solid var(--line-strong); }
@@ -374,10 +400,10 @@
 
         <div class="panel">
           <h3>選擇序列</h3>
-          <p class="hint">倍率寫法：<span class="num">1×100</span> 代表 1 倍率打 100 次</p>
+          <p class="hint">這段打法的 <span class="num">1×100</span> 代表 1 倍率打 100 次</p>
           <ol class="seq">
             <li>
-              <span class="no">1</span><h4>福錘打法</h4>
+              <span class="no">1</span><h4>符錘打法</h4>
               <div class="body">
                 <p>洗一個次數長的錘後壓大抓短錘，搭配金球更容易短出。要想打得遠，符號連線也要看。</p>
                 <p class="note">只適用有記次功能的加速器</p>
@@ -404,6 +430,18 @@
             <li>下週是符號活動還是符錘、符豬這類活動</li>
           </ul>
         </div>
+      </div>
+
+      <div class="seqs" id="sequences">
+        <h3 class="seqs-title">建議序列</h3>
+        <p class="seqs-intro">每列是「打幾次 × 用幾倍」，由上往下照順序打</p>
+        <p class="rule">不管符號還是符錘活動，<span class="num">6,000</span> 倍之後都改打 <span class="num">20,000</span> 倍直到連線；提早連線就要重新數。</p>
+
+        <h4 class="group">符錘活動</h4>
+        <div class="plans" data-group="hammer"></div>
+
+        <h4 class="group">符號活動</h4>
+        <div class="plans" data-group="symbol"></div>
       </div>
     </div>
   </section>
@@ -563,6 +601,40 @@
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  // 建議序列：每列 [次數, 倍率]，次數可以是範圍 [最少, 最多]；小計與總計由資料算出
+  const PLANS = {
+    hammer: [
+      { name: '序列 A', badge: '最省', rows: [[5, 15], [5, 50], [5, 400], [5, 1500], [5, 6000]] },
+      { name: '序列 B', rows: [[15, 50], [10, 400], [10, 1500], [[5, 7], 6000]] },
+      { name: '序列 C', rows: [[10, 15], [15, 50], [10, 400], [10, 1500], [[5, 7], 6000]] },
+    ],
+    symbol: [
+      { name: '短回合', sub: '170–190 次', badge: '最省', rows: [[80, 1], [30, 15], [30, 50], [30, 400], [15, 1500], [15, 6000]] },
+      { name: '中等回合', sub: '190–230 次', rows: [[[90, 100], 1], [15, 3], [30, 15], [30, 50], [30, 400], [15, 1500], [15, 6000]] },
+      { name: '長回合', sub: '230–270 次', rows: [[[110, 120], 1], [20, 2], [20, 3], [30, 15], [30, 50], [30, 400], [15, 1500], [15, 6000]] },
+      { name: '創新序列', sub: '長回合', rows: [[100, 1], [25, 15], [25, 50], [20, 15], [20, 50], [40, 400], [30, 1500], [20, 6000]] },
+      { name: '標準序列', sub: '平均回合', badge: '最高', rows: [[90, 1], [30, 15], [30, 50], [30, 400], [30, 1500], [30, 6000]] },
+    ],
+  };
+  const fmt = (n) => n.toLocaleString('en-US');
+  const range = (lo, hi) => (lo === hi ? fmt(lo) : `${fmt(lo)}–${fmt(hi)}`);
+  document.querySelectorAll('.plans[data-group]').forEach((box) => {
+    box.innerHTML = PLANS[box.dataset.group].map((p) => {
+      let tLo = 0, tHi = 0;
+      const body = p.rows.map(([count, mult]) => {
+        const [lo, hi] = Array.isArray(count) ? count : [count, count];
+        tLo += lo * mult; tHi += hi * mult;
+        return `<tr><td>${range(lo, hi)}</td><td class="x">×</td><td>${fmt(mult)}</td><td class="sub">${range(lo * mult, hi * mult)}</td></tr>`;
+      }).join('');
+      const badge = p.badge ? `<span class="badge best">${p.badge}</span>` : '';
+      const sub = p.sub ? `<p class="plan-sub">${p.sub}</p>` : '';
+      return `<article class="plan"><div class="plan-head"><h5>${p.name}</h5>${badge}</div>${sub}
+        <table><thead><tr><th>次數</th><th></th><th>倍率</th><th>小計</th></tr></thead>
+        <tbody>${body}</tbody>
+        <tfoot><tr><td colspan="3">總計</td><td>${range(tLo, tHi)}</td></tr></tfoot></table></article>`;
+    }).join('');
+  });
 
   const dlg = document.getElementById('contact-dialog');
   const opener = document.getElementById('open-contact');
