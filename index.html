@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CM 完整基本教學：資源與備用庫存｜大佬群 CSL</title>
-<meta name="description" content="Coin Master 基本教學：怎麼選清單、一週活動節奏怎麼排，以及永久、長期、短期三種資源該怎麼存、怎麼用">
+<meta name="description" content="Coin Master 基本教學：怎麼選組別、一週活動節奏怎麼排，以及永久、長期、短期三種資源該怎麼存、怎麼用">
 <meta name="theme-color" content="#f7f4ee">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -102,7 +102,14 @@
   .btn-primary:hover { background: #3a332b; }
   .btn-ghost { background: var(--card); color: var(--text); border-color: var(--line-strong); }
   .btn-ghost:hover { background: var(--raised); }
-  .meta { margin-top: 24px; font-size: 13px; color: var(--muted); }
+  .ref {
+    color: var(--accent-ink); text-decoration: underline; text-decoration-thickness: 1px;
+    text-underline-offset: 3px; white-space: nowrap;
+    transition: color 150ms var(--ease);
+  }
+  .ref:hover { color: var(--text); }
+  .ref-line { margin-top: 12px; font-size: 14px; color: var(--text-2); }
+  .panel p.ref-line { margin-top: 12px; font-size: 14px; }
 
   :focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; border-radius: 6px; }
 
@@ -200,7 +207,6 @@
   .items .tip { margin-top: 4px; font-size: 14px; line-height: 1.7; color: var(--text-2); }
 
   /* 結語與聯絡 */
-  .closing p.body { margin-top: 16px; font-size: 17px; color: var(--text-2); max-width: 40em; }
   .contact { padding: 40px 0 48px; border-top: 1px solid var(--line); }
   .contact .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
   .contact h2 { font-size: 20px; font-weight: 600; }
@@ -282,7 +288,7 @@
   <div class="wrap">
     <a class="brand" href="#top"><span class="coin" aria-hidden="true"></span>CM 基本教學</a>
     <nav class="nav" aria-label="頁面導覽">
-      <a href="#list">選清單</a>
+      <a href="#list">選組別</a>
       <a href="#week">一週節奏</a>
       <a href="#resources">資源分類</a>
       <a href="#contact">聯絡</a>
@@ -299,12 +305,11 @@
         <h1>資源與備用庫存
           <span class="sub">平日存，週末打，轉數換成資源</span>
         </h1>
-        <p class="lede">為什麼有人每次 List 0 開局都有幾十萬、甚至幾百萬轉？答案不是運氣，而是清單選對、時間排對、資源分清楚。這份教學把強玩家的一週流程和三種資源的用法整理在一起。</p>
+        <p class="lede">為什麼有人每次超天組開局都有幾十萬、甚至幾百萬轉？答案不是運氣，而是組別選對、時間排對、資源分清楚。這份教學把強玩家的一週流程和三種資源的用法整理在一起。</p>
         <div class="actions">
           <a class="btn btn-primary" href="#week">看一週節奏</a>
           <a class="btn btn-ghost" href="#resources">資源分類</a>
         </div>
-        <p class="meta">圖表版本 <span class="num">2026.03.02</span> · 每個人策略不同，這裡講的是穩定累積的基本功</p>
       </div>
 
       <figure class="week" aria-labelledby="week-title">
@@ -313,13 +318,13 @@
           <span>出力程度</span>
         </div>
         <ol class="days">
-          <li class="day"><span class="d">週一</span><span class="bar"><i style="width:22%"></i></span><span class="what">藥水地圖、合成島，小活動打一個停一個</span></li>
-          <li class="day"><span class="d">週二</span><span class="bar"><i style="width:22%"></i></span><span class="what">觀察好打的時段，測試序列</span></li>
-          <li class="day"><span class="d">週三</span><span class="bar"><i style="width:42%"></i></span><span class="what">維京任務一定做（負擔得起的話）</span></li>
-          <li class="day"><span class="d">週四</span><span class="bar"><i style="width:26%"></i></span><span class="what">藥水地圖優先，不一次衝超過 3 條大條</span></li>
-          <li class="day release"><span class="d">週五</span><span class="bar"><i style="width:88%"></i></span><span class="what">Token Adventure 開始，團隊活動進行中</span></li>
-          <li class="day release"><span class="d">週六</span><span class="bar"><i style="width:100%"></i></span><span class="what">大型活動齊全，刷藥水但先存著，城堡獎勵存起來</span></li>
-          <li class="day release"><span class="d">週日</span><span class="bar"><i style="width:80%"></i></span><span class="what">維京：要存轉才做，金幣不夠就跳過</span></li>
+          <li class="day"><span class="d">週一</span><span class="bar"><i style="width:22%"></i></span><span class="what">洗藥水、合併島嶼，右上小盃賽打一個停一個</span></li>
+          <li class="day"><span class="d">週二</span><span class="bar"><i style="width:22%"></i></span><span class="what">觀察好打的時段，測試連線規律</span></li>
+          <li class="day"><span class="d">週三</span><span class="bar"><i style="width:42%"></i></span><span class="what">維京任務一定做（建議 &gt;<span class="num">300T</span> 金幣） <a class="ref" href="https://der46.github.io/cm-viking/#tribal/45k/1" target="_blank" rel="noopener">參考連結</a></span></li>
+          <li class="day"><span class="d">週四</span><span class="bar"><i style="width:26%"></i></span><span class="what">優先洗藥水，不一次衝超過 3 條主線</span></li>
+          <li class="day release"><span class="d">週五</span><span class="bar"><i style="width:88%"></i></span><span class="what">雷神活動、團隊活動開始</span></li>
+          <li class="day release"><span class="d">週六</span><span class="bar"><i style="width:100%"></i></span><span class="what">所有活動出現，城堡獎勵存起來下週才領</span></li>
+          <li class="day release"><span class="d">週日</span><span class="bar"><i style="width:80%"></i></span><span class="what">維京任務建議 &gt;<span class="num">300T</span> 金幣才做 <a class="ref" href="https://der46.github.io/cm-viking/#sunday/60k/1" target="_blank" rel="noopener">參考連結</a></span></li>
         </ol>
         <figcaption class="week-foot">
           <span class="key"><i></i>保守期</span>
@@ -329,35 +334,36 @@
     </div>
   </section>
 
-  <!-- 前言：選清單與序列 -->
+  <!-- 前言：選組別與序列 -->
   <section class="block" id="list">
     <div class="wrap">
       <p class="eyebrow">01 前言</p>
-      <h2 class="title">先選清單，再談怎麼玩</h2>
-      <p class="intro">第一步是決定要玩哪個 List（Tier），取決於你的起始轉數。下面是給非 VIP 玩家的一般建議。</p>
+      <h2 class="title">先決定下週組別，再談怎麼玩</h2>
+      <p class="intro">第一步是決定下週要玩哪個組別，取決於你的起始轉數。下面是給非 VIP 玩家的一般建議。</p>
 
       <div class="grid-2">
         <div class="panel">
-          <h3>選擇清單（List）</h3>
+          <h3>選擇組別</h3>
           <table class="tiers">
-            <thead><tr><th scope="col">活動類型</th><th scope="col">建議清單</th><th scope="col">資源需求</th></tr></thead>
+            <thead><tr><th scope="col">活動類型</th><th scope="col">建議組別</th><th scope="col">資源需求</th></tr></thead>
             <tbody>
-              <tr><td>符號活動</td><td>List 0（有備用時）</td><td>中等即可</td></tr>
-              <tr><td>混合／Pig 活動</td><td>List 0 或大 List（<span class="num">998k+</span> 轉）</td><td>要強</td></tr>
+              <tr><td>符號活動</td><td>超天（超級天堂）組（有備用時）</td><td>中等即可</td></tr>
+              <tr><td>符錘、符豬等</td><td>超天組、49 組（&lt;<span class="num">499k</span>）或 99 組（&lt;<span class="num">998k</span>）</td><td>要強</td></tr>
             </tbody>
           </table>
-          <p class="callout">大 List 負條多、給的轉不夠符號，這是事實。但混合與 Pig 活動的目標本來就不是賺轉，而是拿符號活動賺來的轉，在困難清單裡撐久一點，換到最多的金幣、藥水和代幣。</p>
+          <p class="ref-line">組別怎麼選可以用這個工具算：<a class="ref" href="https://der46.github.io/energy-group-helper/" target="_blank" rel="noopener">參考連結</a></p>
+          <p class="callout">大組別負條多、給的轉不夠符號，這是事實。但符錘、符豬這類活動的目標本來就不是賺轉，而是拿符號活動賺來的轉，在困難組別裡撐久一點，換到最多的金幣、藥水和代幣。</p>
         </div>
 
         <div class="panel">
           <h3>選擇序列</h3>
           <p>序列的細節群組裡有教學，這裡只講一個原則：不要無序列亂玩。</p>
           <p>就算你覺得遊戲完全隨機，也請至少試過幾種序列再下結論。</p>
-          <h3 class="gap">選清單時一起看的事</h3>
+          <h3 class="gap">選組別時一起看的事</h3>
           <ul class="ticks">
             <li>手上的備用轉數夠不夠撐完整條</li>
             <li>金幣、藥水、代幣存量是否足以應付負條</li>
-            <li>這週是符號活動還是混合／Pig 活動</li>
+            <li>下週是符號活動還是符錘、符豬這類活動</li>
           </ul>
         </div>
       </div>
@@ -369,7 +375,7 @@
     <div class="wrap">
       <p class="eyebrow">02 一週節奏</p>
       <h2 class="title">別在星期一就衝</h2>
-      <p class="intro">選好清單後，前三、四天通常沒有值得爆玩的活動。真正該出力的是週五到週日，很多人就是在這裡失敗的。</p>
+      <p class="intro">選好組別後，前三、四天通常沒有值得爆玩的活動。真正該出力的是週五到週日，很多人就是在這裡失敗的。</p>
 
       <div class="phases">
         <article class="phase">
@@ -378,7 +384,8 @@
           <h4>長期存在的活動</h4>
           <div class="chips"><span>合成島</span><span>藥水地圖</span><span>金通行證</span><span>成就</span></div>
           <h4>等小活動，打一個停一個</h4>
-          <div class="chips"><span>連鎖</span><span>Galactic Trio</span><span>任務 Rush</span><span>鑽卡賽</span></div>
+          <div class="chips"><span>銀河三霸</span><span>任務衝刺</span><span>鑽石、鬼牌競賽</span></div>
+          <p class="ref-line">活動時間表：<a class="ref" href="https://der46.github.io/coin-schedule/" target="_blank" rel="noopener">參考連結</a></p>
           <h4>這幾天要做的事</h4>
           <ul class="ticks">
             <li>用藥水系統節省轉數，不要一次衝太多條</li>
@@ -477,14 +484,6 @@
     </div>
   </section>
 
-  <!-- 結語 -->
-  <section class="block closing">
-    <div class="wrap">
-      <p class="eyebrow">04 結語</p>
-      <h2 class="title">合理分配時間與資源</h2>
-      <p class="body">這套方法不是 30 頁的花式玩法，而是一個穩定的節奏：平日用藥水和小活動慢慢推進，週末集中出力，把能帶走的資源都帶到下週。照著做，備用會一週一週變厚。</p>
-    </div>
-  </section>
 </main>
 
 <section class="contact" id="contact" aria-labelledby="contact-title">
