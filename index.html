@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CM 完整基本教學：資源與備用庫存｜大佬群 CSL</title>
+<meta name="description" content="Coin Master 基本教學：怎麼選清單、一週活動節奏怎麼排，以及永久、長期、短期三種資源該怎麼存、怎麼用">
+<meta name="theme-color" content="#f7f4ee">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f4ee;
+    --card: #fdfbf7;
+    --raised: #efe9df;
+    --line: rgba(31, 27, 22, 0.08);
+    --line-strong: rgba(31, 27, 22, 0.14);
+    --text: #1f1b16;
+    --text-2: #5e554a;
+    --muted: #7b7266;
+    --accent: #d98a1c;      /* 金幣色，只用在圖形與標記 */
+    --accent-ink: #94480a;  /* 金幣色的文字版，對比 > 4.5:1 */
+    --accent-soft: #f6e6c8;
+    --sans: "Noto Sans TC", system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+    --serif: "Noto Serif TC", "Songti TC", serif;
+    --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --r-control: 10px;
+    --r-card: 16px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, p, ul, ol { margin: 0; }
+  ul, ol { padding: 0; list-style: none; }
+  a { color: inherit; }
+  .num { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: 0.92em; }
+
+  .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- 頂部 ---------- */
+  .top {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(247, 244, 238, 0.92);
+    backdrop-filter: saturate(140%) blur(8px);
+    -webkit-backdrop-filter: saturate(140%) blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 16px; text-decoration: none; white-space: nowrap; }
+  .coin {
+    width: 20px; height: 20px; border-radius: 50%; flex: none;
+    background: var(--accent);
+    box-shadow: inset 0 0 0 2px #f1b04c, inset 0 -2px 0 2px #b8700f;
+  }
+  .nav { display: flex; gap: 4px; }
+  .nav a {
+    font-size: 14px; color: var(--text-2); text-decoration: none;
+    padding: 6px 12px; border-radius: 8px;
+    transition: background-color 150ms var(--ease), color 150ms var(--ease);
+  }
+  .nav a:hover { background: var(--raised); color: var(--text); }
+
+  /* ---------- 首屏 ---------- */
+  .hero { padding: 72px 0 80px; }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .maker {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; line-height: 20px; color: var(--accent-ink);
+    border: 1px solid rgba(148, 72, 10, 0.28);
+    background: var(--accent-soft);
+    padding: 4px 10px; border-radius: 6px;
+  }
+  .maker b { font-weight: 600; font-family: var(--mono); letter-spacing: 0.02em; }
+  .hero h1 {
+    margin-top: 20px;
+    font-family: var(--serif); font-weight: 500;
+    font-size: 48px; line-height: 1.18; letter-spacing: -0.01em;
+  }
+  .hero h1 .sub { display: block; color: var(--text-2); font-size: 0.62em; margin-top: 12px; line-height: 1.3; }
+  .lede { margin-top: 24px; font-size: 18px; line-height: 1.8; color: var(--text-2); max-width: 34em; }
+  .actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: 48px; padding: 0 20px; border-radius: var(--r-control);
+    font: 500 15px/1 var(--sans); text-decoration: none; cursor: pointer;
+    border: 1px solid transparent;
+    transition: background-color 150ms var(--ease), border-color 150ms var(--ease), transform 120ms var(--ease);
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: var(--text); color: #fdfbf7; }
+  .btn-primary:hover { background: #3a332b; }
+  .btn-ghost { background: var(--card); color: var(--text); border-color: var(--line-strong); }
+  .btn-ghost:hover { background: var(--raised); }
+  .meta { margin-top: 24px; font-size: 13px; color: var(--muted); }
+
+  :focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 2px; border-radius: 6px; }
+
+  /* 一週節奏卡：首屏主角 */
+  .week {
+    margin: 0;
+    background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+    padding: 24px; box-shadow: 0 8px 24px rgba(60, 40, 10, 0.06);
+  }
+  .week-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 16px; }
+  .week-head h2 { font-size: 16px; font-weight: 600; line-height: 1.4; }
+  .week-head span { font-size: 12px; color: var(--muted); font-family: var(--mono); white-space: nowrap; }
+  .days { display: grid; gap: 4px; }
+  .day {
+    display: grid; grid-template-columns: 44px 1fr; gap: 4px 12px; align-items: center;
+    padding: 10px 12px; border-radius: 10px;
+  }
+  .day.release { background: var(--accent-soft); }
+  .day .d { font-family: var(--mono); font-size: 13px; color: var(--text-2); }
+  .day.release .d { color: var(--accent-ink); font-weight: 500; }
+  .bar { height: 8px; border-radius: 4px; background: var(--raised); overflow: hidden; }
+  .bar i { display: block; height: 100%; border-radius: 4px; background: #c9bca8; }
+  .day.release .bar { background: rgba(217, 138, 28, 0.18); }
+  .day.release .bar i { background: var(--accent); }
+  .day .what { grid-column: 2; font-size: 13px; line-height: 20px; color: var(--text-2); }
+  .day.release .what { color: var(--text); }
+  .week-foot { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+  .key { display: inline-flex; align-items: center; gap: 8px; }
+  .key i { width: 16px; height: 8px; border-radius: 4px; background: #c9bca8; }
+  .key i.on { background: var(--accent); }
+
+  /* ---------- 區塊 ---------- */
+  section.block { padding: 80px 0; border-top: 1px solid var(--line); }
+  .eyebrow { font-family: var(--mono); font-size: 13px; color: var(--accent-ink); }
+  .block h2.title { margin-top: 8px; font-family: var(--serif); font-weight: 500; font-size: 34px; line-height: 1.3; }
+  .block .intro { margin-top: 16px; color: var(--text-2); max-width: 40em; font-size: 17px; }
+  .grid-2 { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); padding: 24px; }
+  .panel h3 { font-size: 18px; font-weight: 600; line-height: 1.5; }
+  .panel p { margin-top: 12px; color: var(--text-2); font-size: 15px; }
+  .panel p + p { margin-top: 8px; }
+  .panel h3.gap { margin-top: 24px; }
+  .panel .ticks { margin-top: 12px; }
+
+  /* 清單建議表 */
+  .tiers { margin-top: 16px; width: 100%; border-collapse: collapse; font-size: 15px; }
+  .tiers th { text-align: left; font-weight: 500; font-size: 13px; color: var(--muted); padding: 8px 0; border-bottom: 1px solid var(--line-strong); }
+  .tiers td { padding: 12px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .tiers td + td, .tiers th + th { padding-left: 16px; }
+  .tiers tr:last-child td { border-bottom: 0; }
+  .tiers td:first-child { font-weight: 500; }
+  .tiers th, .tiers td:last-child { white-space: nowrap; }
+  .panel p.callout {
+    margin-top: 24px; padding: 16px 20px; border-radius: 12px;
+    background: var(--raised); color: var(--text); font-size: 15px;
+    border-left: 3px solid var(--accent);
+  }
+
+  /* 一週流程 */
+  .phases { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .phase { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); padding: 24px; }
+  .phase.release { border-color: rgba(217, 138, 28, 0.45); }
+  .phase-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .phase h3 { font-size: 20px; font-weight: 600; }
+  .phase .when { font-family: var(--mono); font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .phase.release .when { color: var(--accent-ink); }
+  .phase > p { margin-top: 8px; color: var(--text-2); font-size: 15px; }
+  .phase h4 { margin: 20px 0 8px; font-size: 14px; font-weight: 500; color: var(--muted); }
+  .ticks li { position: relative; padding-left: 20px; font-size: 15px; line-height: 1.7; }
+  .ticks li + li { margin-top: 6px; }
+  .ticks li::before { content: ""; position: absolute; left: 2px; top: 0.72em; width: 6px; height: 6px; border-radius: 50%; background: #b5a790; }
+  .phase.release .ticks li::before { background: var(--accent); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips span { font-size: 13px; line-height: 20px; padding: 4px 10px; border-radius: 6px; background: var(--raised); color: var(--text-2); }
+  .viking { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .viking h3 .num { color: var(--muted); font-weight: 400; margin-left: 8px; font-size: 13px; }
+
+  /* 資源分類 */
+  .shelf { margin-top: 40px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: start; }
+  .col { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-card); overflow: hidden; }
+  .col-head { padding: 20px 24px 16px; border-bottom: 1px solid var(--line); }
+  .col-head h3 { font-size: 20px; font-weight: 600; }
+  .col-head p { margin-top: 4px; font-size: 14px; color: var(--text-2); }
+  .life {
+    display: inline-block; margin-top: 12px;
+    font-family: var(--mono); font-size: 12px; line-height: 16px;
+    padding: 4px 8px; border-radius: 4px;
+    border: 1px solid var(--line-strong); color: var(--text-2);
+  }
+  .life.perm { color: var(--accent-ink); border-color: rgba(148, 72, 10, 0.3); background: var(--accent-soft); }
+  .items li { padding: 16px 24px; border-bottom: 1px solid var(--line); }
+  .items li:last-child { border-bottom: 0; }
+  .items .name { font-weight: 500; font-size: 16px; line-height: 1.5; }
+  .items .name small { font-weight: 400; font-size: 13px; color: var(--muted); margin-left: 6px; }
+  .items .tip { margin-top: 4px; font-size: 14px; line-height: 1.7; color: var(--text-2); }
+
+  /* 結語與聯絡 */
+  .closing p.body { margin-top: 16px; font-size: 17px; color: var(--text-2); max-width: 40em; }
+  .contact { padding: 40px 0 48px; border-top: 1px solid var(--line); }
+  .contact .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .contact h2 { font-size: 20px; font-weight: 600; }
+  .contact p { margin-top: 4px; color: var(--text-2); font-size: 15px; }
+
+  footer { border-top: 1px solid var(--line); padding: 24px 0 calc(24px + env(safe-area-inset-bottom)); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+
+  /* 對話框 */
+  dialog {
+    width: min(440px, calc(100% - 32px)); padding: 0; border: 1px solid var(--line);
+    border-radius: 20px; background: var(--card); color: var(--text);
+    box-shadow: 0 24px 48px rgba(31, 27, 22, 0.18);
+  }
+  dialog::backdrop { background: rgba(31, 27, 22, 0.4); }
+  dialog[open] { animation: rise 220ms var(--ease); }
+  .dlg { padding: 24px; }
+  .dlg-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .dlg h2 { font-size: 20px; font-weight: 600; line-height: 1.4; }
+  .x {
+    flex: none; width: 36px; height: 36px; margin: -6px -6px 0 0; border-radius: 10px; border: 0;
+    background: transparent; color: var(--muted); cursor: pointer; display: grid; place-items: center;
+    transition: background-color 150ms var(--ease), color 150ms var(--ease);
+  }
+  .x:hover { background: var(--raised); color: var(--text); }
+  .steps { margin-top: 16px; counter-reset: s; }
+  .steps li { counter-increment: s; position: relative; padding-left: 36px; font-size: 15px; line-height: 1.7; color: var(--text-2); }
+  .steps li + li { margin-top: 12px; }
+  .steps li::before {
+    content: counter(s); position: absolute; left: 0; top: 1px;
+    width: 24px; height: 24px; border-radius: 6px; background: var(--raised);
+    font: 500 12px/24px var(--mono); text-align: center; color: var(--text);
+  }
+  .steps strong { color: var(--text); font-weight: 500; }
+  .tag { font-family: var(--mono); font-size: 13px; padding: 1px 6px; border-radius: 4px; background: var(--accent-soft); color: var(--accent-ink); }
+  .dlg .btn { width: 100%; margin-top: 24px; }
+  .dlg .fine { margin-top: 12px; font-size: 13px; color: var(--muted); text-align: center; }
+
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .hero .wrap > * { animation: rise 400ms var(--ease) both; }
+  .hero .wrap > *:nth-child(2) { animation-delay: 60ms; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+
+  /* ---------- RWD ---------- */
+  @media (max-width: 960px) {
+    .hero .wrap { grid-template-columns: 1fr; gap: 48px; }
+    .shelf { grid-template-columns: 1fr 1fr; }
+    .shelf .col:first-child { grid-row: span 2; }
+  }
+  @media (max-width: 720px) {
+    .wrap { padding: 0 20px; }
+    .nav { display: none; }
+    .hero { padding: 48px 0 64px; }
+    .hero h1 { font-size: 36px; }
+    .lede { font-size: 17px; }
+    .actions .btn { flex: 1 1 0; min-width: 0; padding: 0 12px; }
+    .week { padding: 20px 16px; border-radius: 16px; }
+    .day { padding: 10px 8px; gap: 4px 8px; grid-template-columns: 40px 1fr; }
+    section.block { padding: 56px 0; }
+    .block h2.title { font-size: 28px; }
+    .grid-2, .phases, .viking, .shelf { grid-template-columns: 1fr; }
+    .shelf .col:first-child { grid-row: auto; }
+    .panel, .phase { padding: 20px; }
+    .col-head { padding: 20px 20px 16px; }
+    .items li { padding: 16px 20px; }
+    .contact .wrap { flex-direction: column; align-items: stretch; }
+    .contact .btn { width: 100%; }
+    footer .wrap { flex-direction: column; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="coin" aria-hidden="true"></span>CM 基本教學</a>
+    <nav class="nav" aria-label="頁面導覽">
+      <a href="#list">選清單</a>
+      <a href="#week">一週節奏</a>
+      <a href="#resources">資源分類</a>
+      <a href="#contact">聯絡</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 首屏 -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="maker">大佬群 <b>CSL</b> 製作</span>
+        <h1>資源與備用庫存
+          <span class="sub">平日存，週末打，轉數換成資源</span>
+        </h1>
+        <p class="lede">為什麼有人每次 List 0 開局都有幾十萬、甚至幾百萬轉？答案不是運氣，而是清單選對、時間排對、資源分清楚。這份教學把強玩家的一週流程和三種資源的用法整理在一起。</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#week">看一週節奏</a>
+          <a class="btn btn-ghost" href="#resources">資源分類</a>
+        </div>
+        <p class="meta">圖表版本 <span class="num">2026.03.02</span> · 每個人策略不同，這裡講的是穩定累積的基本功</p>
+      </div>
+
+      <figure class="week" aria-labelledby="week-title">
+        <div class="week-head">
+          <h2 id="week-title">強玩家的一週</h2>
+          <span>出力程度</span>
+        </div>
+        <ol class="days">
+          <li class="day"><span class="d">週一</span><span class="bar"><i style="width:22%"></i></span><span class="what">藥水地圖、合成島，小活動打一個停一個</span></li>
+          <li class="day"><span class="d">週二</span><span class="bar"><i style="width:22%"></i></span><span class="what">觀察好打的時段，測試序列</span></li>
+          <li class="day"><span class="d">週三</span><span class="bar"><i style="width:42%"></i></span><span class="what">維京任務一定做（負擔得起的話）</span></li>
+          <li class="day"><span class="d">週四</span><span class="bar"><i style="width:26%"></i></span><span class="what">藥水地圖優先，不一次衝超過 3 條大條</span></li>
+          <li class="day release"><span class="d">週五</span><span class="bar"><i style="width:88%"></i></span><span class="what">Token Adventure 開始，團隊活動進行中</span></li>
+          <li class="day release"><span class="d">週六</span><span class="bar"><i style="width:100%"></i></span><span class="what">大型活動齊全，刷藥水但先存著，城堡獎勵存起來</span></li>
+          <li class="day release"><span class="d">週日</span><span class="bar"><i style="width:80%"></i></span><span class="what">維京：要存轉才做，金幣不夠就跳過</span></li>
+        </ol>
+        <figcaption class="week-foot">
+          <span class="key"><i></i>保守期</span>
+          <span class="key"><i class="on"></i>釋放期</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 前言：選清單與序列 -->
+  <section class="block" id="list">
+    <div class="wrap">
+      <p class="eyebrow">01 前言</p>
+      <h2 class="title">先選清單，再談怎麼玩</h2>
+      <p class="intro">第一步是決定要玩哪個 List（Tier），取決於你的起始轉數。下面是給非 VIP 玩家的一般建議。</p>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3>選擇清單（List）</h3>
+          <table class="tiers">
+            <thead><tr><th scope="col">活動類型</th><th scope="col">建議清單</th><th scope="col">資源需求</th></tr></thead>
+            <tbody>
+              <tr><td>符號活動</td><td>List 0（有備用時）</td><td>中等即可</td></tr>
+              <tr><td>混合／Pig 活動</td><td>List 0 或大 List（<span class="num">998k+</span> 轉）</td><td>要強</td></tr>
+            </tbody>
+          </table>
+          <p class="callout">大 List 負條多、給的轉不夠符號，這是事實。但混合與 Pig 活動的目標本來就不是賺轉，而是拿符號活動賺來的轉，在困難清單裡撐久一點，換到最多的金幣、藥水和代幣。</p>
+        </div>
+
+        <div class="panel">
+          <h3>選擇序列</h3>
+          <p>序列的細節群組裡有教學，這裡只講一個原則：不要無序列亂玩。</p>
+          <p>就算你覺得遊戲完全隨機，也請至少試過幾種序列再下結論。</p>
+          <h3 class="gap">選清單時一起看的事</h3>
+          <ul class="ticks">
+            <li>手上的備用轉數夠不夠撐完整條</li>
+            <li>金幣、藥水、代幣存量是否足以應付負條</li>
+            <li>這週是符號活動還是混合／Pig 活動</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 一週節奏 -->
+  <section class="block" id="week">
+    <div class="wrap">
+      <p class="eyebrow">02 一週節奏</p>
+      <h2 class="title">別在星期一就衝</h2>
+      <p class="intro">選好清單後，前三、四天通常沒有值得爆玩的活動。真正該出力的是週五到週日，很多人就是在這裡失敗的。</p>
+
+      <div class="phases">
+        <article class="phase">
+          <div class="phase-head"><h3>保守期</h3><span class="when">週一 — 週四</span></div>
+          <p>藥水地圖是唯一優先。如果有 4 天的大型活動（例如 <span class="num">45k</span> 合成島），同步進行。</p>
+          <h4>長期存在的活動</h4>
+          <div class="chips"><span>合成島</span><span>藥水地圖</span><span>金通行證</span><span>成就</span></div>
+          <h4>等小活動，打一個停一個</h4>
+          <div class="chips"><span>連鎖</span><span>Galactic Trio</span><span>任務 Rush</span><span>鑽卡賽</span></div>
+          <h4>這幾天要做的事</h4>
+          <ul class="ticks">
+            <li>用藥水系統節省轉數，不要一次衝太多條</li>
+            <li>一次不超過 3 條大條</li>
+            <li>觀察哪個時段好打，測試序列</li>
+            <li>快到期的資源先用</li>
+            <li>絕對不要一次用光備用</li>
+          </ul>
+        </article>
+
+        <article class="phase release">
+          <div class="phase-head"><h3>釋放期</h3><span class="when">週五 — 週日</span></div>
+          <p>Token Adventure 開始、團隊活動進行中、週末大型活動齊全，現在可以爆玩。</p>
+          <h4>週末重點</h4>
+          <ul class="ticks">
+            <li>做 Token Adventure</li>
+            <li>拼命刷藥水，但先不使用，存著</li>
+            <li>賺金幣</li>
+            <li>收集能帶到下週的活動代幣</li>
+            <li>存著未完成的卡組</li>
+            <li>存寶石與寵物衣服</li>
+            <li>團隊獎勵也要存著，週六城堡一定留</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="viking">
+        <div class="panel">
+          <h3>週三維京<span class="num">必做</span></h3>
+          <p>每週要做兩次維京任務，週三這次負擔得起就一定做。</p>
+        </div>
+        <div class="panel">
+          <h3>週日維京<span class="num">看情況</span></h3>
+          <p>想存轉就做；下週打算從 0 開始，除非金幣很多，否則跳過。高等級 <span class="num">60T</span> 的維京約可給 <span class="num">220k</span> 轉，金幣不夠別冒險。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 資源分類 -->
+  <section class="block" id="resources">
+    <div class="wrap">
+      <p class="eyebrow">03 資源分類</p>
+      <h2 class="title">三種資源，三種存法</h2>
+      <p class="intro">資源會換成轉，轉打成條，條再變回資源。分清楚哪些能久放、哪些會過期，才知道什麼時候該用、什麼時候該存。</p>
+
+      <div class="shelf">
+        <div class="col">
+          <div class="col-head">
+            <h3>永久資源</h3>
+            <p>不會消失，是備用庫存的底</p>
+            <span class="life perm">保存期限：永久</span>
+          </div>
+          <ul class="items">
+            <li><div class="name">金幣</div><p class="tip">最重要的資源。高等級要留足維京用的金幣，建議存 <span class="num">200T</span>，最好 <span class="num">400T</span>。</p></li>
+            <li><div class="name">旋轉</div><p class="tip">盡量從 0 開始玩，讓轉數在資源與條之間循環。</p></li>
+            <li><div class="name">寶石</div><p class="tip">週一到週四用在小活動；週末買 3 倍雷神代幣、季卡箱，並留一部分應急。</p></li>
+            <li><div class="name">雷神代幣</div><p class="tip">很好的備用，建議存 <span class="num">40–50</span> 枚給新活動。非 VIP 帳號若 <span class="num">50+</span> 開局，輪盤可能重置，可在活動前小額課金避免。</p></li>
+            <li><div class="name">村莊套裝</div><p class="tip">高等級盡量不要開未開的套裝。</p></li>
+            <li><div class="name">寵物飼料</div><p class="tip">優先餵狐狸，不要浪費。</p></li>
+            <li><div class="name">卡牌中心<small>星星</small></div><p class="tip">星星換成箱子，留作緊急用。</p></li>
+            <li><div class="name">寵物服裝</div><p class="tip">留到最後當備用。</p></li>
+          </ul>
+        </div>
+
+        <div class="col">
+          <div class="col-head">
+            <h3>長期暫時資源</h3>
+            <p>會結束，但能撐好幾週</p>
+            <span class="life">保存期限：跨週</span>
+          </div>
+          <ul class="items">
+            <li><div class="name">藥水<small>魔法王國</small></div><p class="tip">最重要的暫時資源，整島可給 <span class="num">200</span> 萬以上的轉。一定優先做藥水地圖，並永遠保留部分獎勵給新活動。</p></li>
+            <li><div class="name">炸彈／鑰匙</div><p class="tip">炸彈用來升級樹，鑰匙留著應急。</p></li>
+            <li><div class="name">魔法進度禮包</div><p class="tip">清完島後可以先存著再用。</p></li>
+            <li><div class="name">賽季卡冊</div><p class="tip">每組爆套約 <span class="num">400–500k</span> 轉，目標是每季完成 <span class="num">3–4</span> 本。</p></li>
+          </ul>
+        </div>
+
+        <div class="col">
+          <div class="col-head">
+            <h3>短期暫時資源</h3>
+            <p>當週結束就沒了，該用就用</p>
+            <span class="life">保存期限：當週</span>
+          </div>
+          <ul class="items">
+            <li><div class="name">成就獎勵</div><p class="tip">順便做，不刻意追。</p></li>
+            <li><div class="name">右上競賽<small>錦標賽</small></div><p class="tip">只追保底獎勵，不要花上百萬分衝前三。</p></li>
+            <li><div class="name">通行證</div><p class="tip">獎勵可以先存著。</p></li>
+            <li><div class="name">團隊獎勵</div><p class="tip">週六的城堡一定存著。</p></li>
+            <li><div class="name">右邊活動<small>首領、種植、合併任務</small></div><p class="tip">小活動的獎勵直接用；跨週的活動可以留一部分。</p></li>
+            <li><div class="name">維京任務<small>低村不適用</small></div><p class="tip">每週必做兩次，尤其是週三。</p></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 結語 -->
+  <section class="block closing">
+    <div class="wrap">
+      <p class="eyebrow">04 結語</p>
+      <h2 class="title">合理分配時間與資源</h2>
+      <p class="body">這套方法不是 30 頁的花式玩法，而是一個穩定的節奏：平日用藥水和小活動慢慢推進，週末集中出力，把能帶走的資源都帶到下週。照著做，備用會一週一週變厚。</p>
+    </div>
+  </section>
+</main>
+
+<section class="contact" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div>
+      <h2 id="contact-title">網頁有錯字或想補充內容</h2>
+      <p>歡迎直接找網頁開發者 CSL</p>
+    </div>
+    <button class="btn btn-primary" type="button" id="open-contact">聯絡網頁開發者</button>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="year">2026</span> 大佬群CSL</span>
+    <span>Coin Master 大佬群 · 非官方玩家教學</span>
+  </div>
+</footer>
+
+<dialog id="contact-dialog" aria-labelledby="dlg-title">
+  <div class="dlg">
+    <div class="dlg-head">
+      <h2 id="dlg-title">透過 LINE 社群聯絡 CSL</h2>
+      <button class="x" type="button" id="close-contact" aria-label="關閉">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <ol class="steps">
+      <li>點下方按鈕，加入 LINE 社群<strong>「Coin Master 大佬群」</strong></li>
+      <li>在群組裡發訊息並標記 <span class="tag">@CSL</span></li>
+      <li>寫清楚是哪一段內容、想修改或補充什麼</li>
+    </ol>
+    <a class="btn btn-primary" href="https://line.me/ti/g2/vFTIlDhsyEN9wo0SYbIpDBL9AsHbK-mbHTS5YA?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener noreferrer">
+      加入 LINE 社群
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
+    </a>
+    <p class="fine">會在新分頁開啟 LINE</p>
+  </div>
+</dialog>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const dlg = document.getElementById('contact-dialog');
+  const opener = document.getElementById('open-contact');
+  opener.addEventListener('click', () => dlg.showModal());
+  document.getElementById('close-contact').addEventListener('click', () => dlg.close());
+  // 點背景關閉
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener('close', () => opener.focus());
+</script>
+</body>
+</html>
