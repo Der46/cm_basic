@@ -6,6 +6,7 @@
 <title>CM 完整基本教學：資源與備用庫存｜大佬群 CSL</title>
 <meta name="description" content="Coin Master 基本教學：怎麼選組別、一週活動節奏怎麼排，以及永久、長期、短期三種資源該怎麼存、怎麼用">
 <meta name="theme-color" content="#f7f4ee">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -70,26 +71,59 @@
     transition: background-color 150ms var(--ease), color 150ms var(--ease);
   }
   .nav a:hover { background: var(--raised); color: var(--text); }
+  .top-right { display: flex; align-items: center; gap: 8px; }
+
+  /* 語言切換 */
+  .lang { position: relative; }
+  .lang-btn {
+    display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 10px;
+    border: 1px solid var(--line-strong); border-radius: 8px; background: var(--card); color: var(--text);
+    font: 500 14px/1 var(--sans); cursor: pointer; white-space: nowrap;
+    transition: background-color 150ms var(--ease);
+  }
+  .lang-btn:hover { background: var(--raised); }
+  .lang-btn svg { color: var(--muted); flex: none; }
+  .lang-menu {
+    position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; min-width: 200px;
+    padding: 6px; border-radius: 14px; background: #133530; color: #e3efe9;
+    box-shadow: 0 16px 40px rgba(10, 30, 26, 0.28);
+    animation: rise 180ms var(--ease);
+  }
+  .lang-menu[hidden] { display: none; }
+  .lang-menu button {
+    display: flex; width: 100%; align-items: center; height: 40px; padding: 0 12px;
+    border: 0; border-radius: 8px; background: transparent; color: inherit; text-align: left;
+    font: 400 15px/1 var(--sans); cursor: pointer;
+    transition: background-color 150ms var(--ease);
+  }
+  .lang-menu button:hover { background: rgba(255, 255, 255, 0.08); }
+  .lang-menu button[aria-current="true"] { color: #5fe0b4; font-weight: 500; }
 
   /* ---------- 首屏 ---------- */
   .hero { padding: 72px 0 80px; }
   .hero .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
-  .maker {
-    display: inline-flex; align-items: center; gap: 8px;
-    font-size: 13px; line-height: 20px; color: var(--accent-ink);
-    border: 1px solid rgba(148, 72, 10, 0.28);
-    background: var(--accent-soft);
-    padding: 4px 10px; border-radius: 6px;
-  }
-  .maker b { font-weight: 600; font-family: var(--mono); letter-spacing: 0.02em; }
+  .hero-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .stamp { width: 104px; height: 104px; flex: none; }
+  .stamp text { font-family: var(--sans); fill: #a6ecd2; }
+  .stamp .st-top { font-size: 15px; font-weight: 600; letter-spacing: 2px; }
+  .stamp .st-mid { font-family: var(--mono); font-size: 27px; font-weight: 500; letter-spacing: 3px; }
+  .stamp .st-bot { font-size: 13px; font-weight: 500; letter-spacing: 1px; }
   .hero h1 {
-    margin-top: 20px;
     font-family: var(--serif); font-weight: 500;
     font-size: 48px; line-height: 1.18; letter-spacing: -0.01em;
   }
-  .hero h1 .sub { display: block; color: var(--text-2); font-size: 0.62em; margin-top: 12px; line-height: 1.3; }
+  .hero h1, .hero-sub { text-wrap: balance; }
+  .hero-sub { margin-top: 12px; font-family: var(--serif); font-weight: 500; font-size: 30px; line-height: 1.35; color: var(--text-2); }
   .lede { margin-top: 24px; font-size: 18px; line-height: 1.8; color: var(--text-2); max-width: 34em; }
-  .actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .jump { margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 480px; }
+  .jump a {
+    display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 16px;
+    border: 1px solid var(--line-strong); border-radius: var(--r-control); background: var(--card);
+    font-size: 15px; font-weight: 500; line-height: 1.3; text-decoration: none;
+    transition: background-color 150ms var(--ease), border-color 150ms var(--ease);
+  }
+  .jump a:hover { background: var(--raised); }
+  .jump a .num { color: var(--accent-ink); font-size: 13px; }
   .btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     height: 48px; padding: 0 20px; border-radius: var(--r-control);
@@ -320,10 +354,13 @@
   @media (max-width: 720px) {
     .wrap { padding: 0 20px; }
     .nav { display: none; }
+    .lang-btn .lang-name { max-width: 84px; overflow: hidden; text-overflow: ellipsis; }
     .hero { padding: 48px 0 64px; }
     .hero h1 { font-size: 36px; }
     .lede { font-size: 17px; }
-    .actions .btn { flex: 1 1 0; min-width: 0; padding: 0 12px; }
+    .stamp { width: 76px; height: 76px; }
+    .hero-sub { font-size: 22px; }
+    .jump a { padding: 8px 12px; gap: 8px; font-size: 14px; }
     .week { padding: 20px 16px; border-radius: 16px; }
     .day { padding: 10px 8px; gap: 4px 8px; grid-template-columns: 40px 1fr; }
     section.block { padding: 56px 0; }
@@ -346,14 +383,24 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top"><span class="coin" aria-hidden="true"></span>CM 基本教學</a>
-    <nav class="nav" aria-label="頁面導覽">
-      <a href="#list">選組別</a>
-      <a href="#sequences">建議序列</a>
-      <a href="#week">一週節奏</a>
-      <a href="#resources">資源分類</a>
-      <a href="#contact">聯絡</a>
-    </nav>
+    <a class="brand" href="#top"><span class="coin" aria-hidden="true"></span><span data-i18n="brand">CM 基本教學</span></a>
+    <div class="top-right">
+      <nav class="nav" aria-label="頁面導覽" data-i18n-aria="nav.label">
+        <a href="#list" data-i18n="nav.list">選組別</a>
+        <a href="#sequences" data-i18n="nav.seq">建議序列</a>
+        <a href="#week" data-i18n="nav.week">一週節奏</a>
+        <a href="#resources" data-i18n="nav.res">資源分類</a>
+        <a href="#contact" data-i18n="nav.contact">聯絡</a>
+      </nav>
+      <div class="lang">
+        <button type="button" class="lang-btn" id="lang-btn" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu" aria-label="語言" data-i18n-aria="lang.label">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+          <span class="lang-name" id="lang-current">中文</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="lang-menu" id="lang-menu" hidden></div>
+      </div>
+    </div>
   </div>
 </header>
 
@@ -362,82 +409,96 @@
   <section class="hero">
     <div class="wrap">
       <div>
-        <span class="maker">大佬群 <b>CSL</b> 製作</span>
-        <h1>資源與備用庫存
-          <span class="sub">平日存，週末打，轉數換成資源</span>
-        </h1>
-        <p class="lede">為什麼有人每次超天組開局都有幾十萬、甚至幾百萬轉？答案不是運氣，而是組別選對、時間排對、資源分清楚。這份教學把強玩家的一週流程和三種資源的用法整理在一起。</p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#week">看一週節奏</a>
-          <a class="btn btn-ghost" href="#resources">資源分類</a>
+        <div class="hero-head">
+          <h1 data-i18n="hero.title">資源與備用庫存</h1>
+          <svg class="stamp" viewBox="0 0 120 120" role="img" aria-labelledby="stamp-title">
+            <title id="stamp-title" data-i18n="stamp.title">大佬群 CSL 製作</title>
+            <g transform="rotate(-12 60 60)">
+              <circle cx="60" cy="60" r="58" fill="#163a33"/>
+              <circle cx="60" cy="60" r="52" fill="none" stroke="#8fdcbf" stroke-width="1.5"/>
+              <text class="st-top" x="60" y="40" text-anchor="middle">大佬群</text>
+              <line x1="24" y1="49" x2="96" y2="49" stroke="#8fdcbf" stroke-width="1.2"/>
+              <text class="st-mid" x="61" y="73" text-anchor="middle">CSL</text>
+              <line x1="24" y1="82" x2="96" y2="82" stroke="#8fdcbf" stroke-width="1.2"/>
+              <text class="st-bot" id="stamp-made" x="60" y="99" text-anchor="middle" data-i18n="stamp.made">製作</text>
+            </g>
+          </svg>
         </div>
+        <p class="hero-sub" data-i18n="hero.sub">平日存，週末打，轉數換成資源</p>
+        <p class="lede" data-i18n="hero.lede">為什麼有人每次超天組開局都有幾十萬、甚至幾百萬轉？答案不是運氣，而是組別選對、時間排對、資源分清楚。這份教學把強玩家的一週流程和三種資源的用法整理在一起。</p>
+        <nav class="jump" aria-label="跳到段落" data-i18n-aria="hero.jump">
+          <a href="#list"><span class="num">01</span><span data-i18n="nav.list">選組別</span></a>
+          <a href="#sequences"><span class="num">02</span><span data-i18n="nav.seq">建議序列</span></a>
+          <a href="#week"><span class="num">03</span><span data-i18n="nav.week">一週節奏</span></a>
+          <a href="#resources"><span class="num">04</span><span data-i18n="nav.res">資源分類</span></a>
+        </nav>
       </div>
 
       <figure class="week" aria-labelledby="week-title">
         <div class="week-head">
-          <h2 id="week-title">強玩家的一週</h2>
-          <span>出力程度</span>
+          <h2 id="week-title" data-i18n="week.cardTitle">強玩家的一週</h2>
+          <span data-i18n="week.effort">出力程度</span>
         </div>
         <ol class="days">
-          <li class="day"><span class="d">週一</span><span class="bar"><i style="width:22%"></i></span><span class="what">洗藥水、合併島嶼，右上小盃賽打一個停一個</span></li>
-          <li class="day"><span class="d">週二</span><span class="bar"><i style="width:22%"></i></span><span class="what">觀察好打的時段，測試連線規律</span></li>
-          <li class="day"><span class="d">週三</span><span class="bar"><i style="width:42%"></i></span><span class="what">維京任務一定做（建議 &gt;<span class="num">300T</span> 金幣） <a class="ref" href="https://der46.github.io/cm-viking/#tribal/45k/1" target="_blank" rel="noopener">參考連結</a></span></li>
-          <li class="day"><span class="d">週四</span><span class="bar"><i style="width:26%"></i></span><span class="what">優先洗藥水，不一次衝超過 3 條主線</span></li>
-          <li class="day release"><span class="d">週五</span><span class="bar"><i style="width:88%"></i></span><span class="what">雷神活動、團隊活動開始</span></li>
-          <li class="day release"><span class="d">週六</span><span class="bar"><i style="width:100%"></i></span><span class="what">所有活動出現，城堡獎勵存起來下週才領</span></li>
-          <li class="day release"><span class="d">週日</span><span class="bar"><i style="width:80%"></i></span><span class="what">維京任務建議 &gt;<span class="num">300T</span> 金幣才做 <a class="ref" href="https://der46.github.io/cm-viking/#sunday/60k/1" target="_blank" rel="noopener">參考連結</a></span></li>
+          <li class="day"><span class="d" data-i18n="day.mon">週一</span><span class="bar"><i style="width:22%"></i></span><span class="what" data-i18n="week.mon">洗藥水、合併島嶼，右上小盃賽打一個停一個</span></li>
+          <li class="day"><span class="d" data-i18n="day.tue">週二</span><span class="bar"><i style="width:22%"></i></span><span class="what" data-i18n="week.tue">觀察好打的時段，測試連線規律</span></li>
+          <li class="day"><span class="d" data-i18n="day.wed">週三</span><span class="bar"><i style="width:42%"></i></span><span class="what"><span data-i18n="week.wed">維京任務一定做（建議 &gt;<span class="num">300T</span> 金幣）</span> <a class="ref" href="https://der46.github.io/cm-viking/#tribal/45k/1" target="_blank" rel="noopener" data-i18n="common.ref">參考連結</a></span></li>
+          <li class="day"><span class="d" data-i18n="day.thu">週四</span><span class="bar"><i style="width:26%"></i></span><span class="what" data-i18n="week.thu">優先洗藥水，不一次衝超過 3 條主線</span></li>
+          <li class="day release"><span class="d" data-i18n="day.fri">週五</span><span class="bar"><i style="width:88%"></i></span><span class="what" data-i18n="week.fri">雷神活動、團隊活動開始</span></li>
+          <li class="day release"><span class="d" data-i18n="day.sat">週六</span><span class="bar"><i style="width:100%"></i></span><span class="what" data-i18n="week.sat">所有活動出現，城堡獎勵存起來下週才領</span></li>
+          <li class="day release"><span class="d" data-i18n="day.sun">週日</span><span class="bar"><i style="width:80%"></i></span><span class="what"><span data-i18n="week.sun">維京任務建議 &gt;<span class="num">300T</span> 金幣才做</span> <a class="ref" href="https://der46.github.io/cm-viking/#sunday/60k/1" target="_blank" rel="noopener" data-i18n="common.ref">參考連結</a></span></li>
         </ol>
         <figcaption class="week-foot">
-          <span class="key"><i></i>保守期</span>
-          <span class="key"><i class="on"></i>釋放期</span>
+          <span class="key"><i></i><span data-i18n="phase.calm">保守期</span></span>
+          <span class="key"><i class="on"></i><span data-i18n="phase.release">釋放期</span></span>
         </figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- 前言：選組別與序列 -->
+  <!-- 01 選組別 -->
   <section class="block" id="list">
     <div class="wrap">
-      <p class="eyebrow">01 前言</p>
-      <h2 class="title">先決定下週組別，再談怎麼玩</h2>
-      <p class="intro">第一步是決定下週要玩哪個組別，取決於你的起始轉數。下面是給非 VIP 玩家的一般建議。</p>
+      <p class="eyebrow" data-i18n="list.eyebrow">01 前言</p>
+      <h2 class="title" data-i18n="list.title">先決定下週組別，再談怎麼玩</h2>
+      <p class="intro" data-i18n="list.intro">第一步是決定下週要玩哪個組別，取決於你的起始轉數。下面是給非 VIP 玩家的一般建議。</p>
 
       <div class="grid-2">
         <div class="panel">
-          <h3>選擇組別</h3>
+          <h3 data-i18n="list.tierTitle">選擇組別</h3>
           <table class="tiers">
-            <thead><tr><th scope="col">活動類型</th><th scope="col">建議組別</th><th scope="col">資源需求</th></tr></thead>
+            <thead><tr><th scope="col" data-i18n="list.colType">活動類型</th><th scope="col" data-i18n="list.colGroup">建議組別</th><th scope="col" data-i18n="list.colNeed">資源需求</th></tr></thead>
             <tbody>
-              <tr><td>符號活動</td><td>超天（超級天堂）組（有備用時）</td><td>中等即可</td></tr>
-              <tr><td>符錘、符豬等</td><td>超天組、49 組（&lt;<span class="num">499k</span>）或 99 組（&lt;<span class="num">998k</span>）</td><td>要強</td></tr>
+              <tr><td data-i18n="list.r1Type">符號活動</td><td data-i18n="list.r1Group">超天（超級天堂）組（有備用時）</td><td data-i18n="list.r1Need">中等即可</td></tr>
+              <tr><td data-i18n="list.r2Type">符錘、符豬等</td><td data-i18n="list.r2Group">超天組、49 組（&lt;<span class="num">499k</span>）或 99 組（&lt;<span class="num">998k</span>）</td><td data-i18n="list.r2Need">要強</td></tr>
             </tbody>
           </table>
-          <p class="ref-line">組別怎麼選可以用這個工具算：<a class="ref" href="https://der46.github.io/energy-group-helper/" target="_blank" rel="noopener">參考連結</a></p>
-          <p class="callout">大組別負條多、給的轉不夠符號，這是事實。但符錘、符豬這類活動的目標本來就不是賺轉，而是拿符號活動賺來的轉，在困難組別裡撐久一點，換到最多的金幣、藥水和代幣。</p>
+          <p class="ref-line"><span data-i18n="list.tool">組別怎麼選可以用這個工具算：</span><a class="ref" href="https://der46.github.io/energy-group-helper/" target="_blank" rel="noopener" data-i18n="common.ref">參考連結</a></p>
+          <p class="callout" data-i18n="list.callout">大組別負條多、給的轉不夠符號，這是事實。但符錘、符豬這類活動的目標本來就不是賺轉，而是拿符號活動賺來的轉，在困難組別裡撐久一點，換到最多的金幣、藥水和代幣。</p>
         </div>
 
         <div class="panel">
-          <h3>選組別時一起看的事</h3>
+          <h3 data-i18n="list.checkTitle">選組別時一起看的事</h3>
           <ul class="ticks">
-            <li>手上的備用轉數夠不夠撐完整條</li>
-            <li>金幣、藥水、代幣存量是否足以應付負條</li>
-            <li>下週是符號活動還是符錘、符豬這類活動</li>
+            <li data-i18n="list.check1">手上的備用轉數夠不夠撐完整條</li>
+            <li data-i18n="list.check2">金幣、藥水、代幣存量是否足以應付負條</li>
+            <li data-i18n="list.check3">下週是符號活動還是符錘、符豬這類活動</li>
           </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 建議序列 -->
+  <!-- 02 建議序列 -->
   <section class="block" id="sequences">
     <div class="wrap seq-layout">
       <div class="seq-side">
-        <p class="eyebrow">02 建議序列</p>
-        <h2 class="title">照倍率由上往下打</h2>
-        <p class="intro">先選這週的活動類型，再左右切換比較不同序列。<span class="num">6,000</span> 倍打完改打 <span class="num">20,000</span> 倍直到連線；提早連線就從頭重新數。</p>
-        <div class="seg" role="group" aria-label="活動類型">
-          <button type="button" data-group="symbol" aria-pressed="true">符號活動</button>
-          <button type="button" data-group="hammer" aria-pressed="false">符錘活動</button>
+        <p class="eyebrow" data-i18n="seq.eyebrow">02 建議序列</p>
+        <h2 class="title" data-i18n="seq.title">照倍率由上往下打</h2>
+        <p class="intro" data-i18n="seq.intro">先選這週的活動類型，再左右切換比較不同序列。<span class="num">6,000</span> 倍打完改打 <span class="num">20,000</span> 倍直到連線；提早連線就從頭重新數。</p>
+        <div class="seg" role="group" aria-label="活動類型" data-i18n-aria="seq.typeLabel">
+          <button type="button" data-group="symbol" aria-pressed="true" data-i18n="seq.symbol">符號活動</button>
+          <button type="button" data-group="hammer" aria-pressed="false" data-i18n="seq.hammer">符錘活動</button>
         </div>
       </div>
 
@@ -445,127 +506,127 @@
         <div class="viewer-bar">
           <p class="pos" aria-live="polite"><span id="seq-name"></span> <span class="num" id="seq-pos"></span></p>
           <div class="arrows">
-            <button type="button" class="arrow" id="seq-prev" aria-label="上一個序列">
+            <button type="button" class="arrow" id="seq-prev" aria-label="上一個序列" data-i18n-aria="seq.prev">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
             </button>
-            <button type="button" class="arrow" id="seq-next" aria-label="下一個序列">
+            <button type="button" class="arrow" id="seq-next" aria-label="下一個序列" data-i18n-aria="seq.next">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
             </button>
           </div>
         </div>
-        <div class="track" id="seq-track" tabindex="0" aria-label="建議序列，可左右滑動"></div>
+        <div class="track" id="seq-track" tabindex="0" aria-label="建議序列，可左右滑動" data-i18n-aria="seq.track"></div>
         <div class="dots" id="seq-dots"></div>
       </div>
     </div>
   </section>
 
-  <!-- 一週節奏 -->
+  <!-- 03 一週節奏 -->
   <section class="block" id="week">
     <div class="wrap">
-      <p class="eyebrow">03 一週節奏</p>
-      <h2 class="title">別在星期一就衝</h2>
-      <p class="intro">選好組別後，前三、四天通常沒有值得爆玩的活動。真正該出力的是週五到週日，很多人就是在這裡失敗的。</p>
+      <p class="eyebrow" data-i18n="week.eyebrow">03 一週節奏</p>
+      <h2 class="title" data-i18n="week.title">別在星期一就衝</h2>
+      <p class="intro" data-i18n="week.intro">選好組別後，前三、四天通常沒有值得爆玩的活動。真正該出力的是週五到週日，很多人就是在這裡失敗的。</p>
 
       <div class="phases">
         <article class="phase">
-          <div class="phase-head"><h3>保守期</h3><span class="when">週一 — 週四</span></div>
-          <p>洗藥水是唯一優先。如果有 4 天的大型活動（例如 <span class="num">45k</span> 合併島嶼），同步進行。</p>
-          <h4>長期存在的活動</h4>
-          <div class="chips"><span>合併島嶼</span><span>藥水地圖</span><span>金通行證</span><span>成就</span></div>
-          <h4>等小活動，打一個停一個</h4>
-          <div class="chips"><span>銀河三霸</span><span>任務衝刺</span><span>鑽石、鬼牌競賽</span></div>
-          <p class="ref-line">活動時間表：<a class="ref" href="https://der46.github.io/coin-schedule/" target="_blank" rel="noopener">參考連結</a></p>
-          <h4>這幾天要做的事</h4>
+          <div class="phase-head"><h3 data-i18n="phase.calm">保守期</h3><span class="when" data-i18n="calm.when">週一 — 週四</span></div>
+          <p data-i18n="calm.p">洗藥水是唯一優先。如果有 4 天的大型活動（例如 <span class="num">45k</span> 合併島嶼），同步進行。</p>
+          <h4 data-i18n="calm.longTitle">長期存在的活動</h4>
+          <div class="chips"><span data-i18n="ev.merge">合併島嶼</span><span data-i18n="ev.potionMap">藥水地圖</span><span data-i18n="ev.goldPass">金通行證</span><span data-i18n="ev.achieve">成就</span></div>
+          <h4 data-i18n="calm.smallTitle">等小活動，打一個停一個</h4>
+          <div class="chips"><span data-i18n="ev.galactic">銀河三霸</span><span data-i18n="ev.questRush">任務衝刺</span><span data-i18n="ev.cardRace">鑽石、鬼牌競賽</span></div>
+          <p class="ref-line"><span data-i18n="calm.schedule">活動時間表：</span><a class="ref" href="https://der46.github.io/coin-schedule/" target="_blank" rel="noopener" data-i18n="common.ref">參考連結</a></p>
+          <h4 data-i18n="calm.todoTitle">這幾天要做的事</h4>
           <ul class="ticks">
-            <li>用藥水系統節省轉數，不要一次衝太多條</li>
-            <li>一次不超過 3 條主線</li>
-            <li>觀察哪個時段好打，測試連線規律</li>
-            <li>快到期的資源先用</li>
-            <li>絕對不要一次用光備用</li>
+            <li data-i18n="calm.t1">用藥水系統節省轉數，不要一次衝太多條</li>
+            <li data-i18n="calm.t2">一次不超過 3 條主線</li>
+            <li data-i18n="calm.t3">觀察哪個時段好打，測試連線規律</li>
+            <li data-i18n="calm.t4">快到期的資源先用</li>
+            <li data-i18n="calm.t5">絕對不要一次用光備用</li>
           </ul>
         </article>
 
         <article class="phase release">
-          <div class="phase-head"><h3>釋放期</h3><span class="when">週五 — 週日</span></div>
-          <p>雷神活動、團隊活動開始，週末所有活動出現，現在可以爆玩。</p>
-          <h4>週末重點</h4>
+          <div class="phase-head"><h3 data-i18n="phase.release">釋放期</h3><span class="when" data-i18n="rel.when">週五 — 週日</span></div>
+          <p data-i18n="rel.p">雷神活動、團隊活動開始，週末所有活動出現，現在可以爆玩。</p>
+          <h4 data-i18n="rel.focus">週末重點</h4>
           <ul class="ticks">
-            <li>洗藥水，但先不使用，存著</li>
-            <li>賺金幣</li>
-            <li>收集能帶到下週的活動代幣</li>
-            <li>存著未完成的卡組</li>
-            <li>存寶石與寵物衣服</li>
-            <li>團隊獎勵也要存著，週六城堡存起來下週才領</li>
+            <li data-i18n="rel.t1">洗藥水，但先不使用，存著</li>
+            <li data-i18n="rel.t2">賺金幣</li>
+            <li data-i18n="rel.t3">收集能帶到下週的活動代幣</li>
+            <li data-i18n="rel.t4">存著未完成的卡組</li>
+            <li data-i18n="rel.t5">存寶石與寵物衣服</li>
+            <li data-i18n="rel.t6">團隊獎勵也要存著，週六城堡存起來下週才領</li>
           </ul>
         </article>
       </div>
 
       <div class="viking">
         <div class="panel">
-          <h3>週三維京<span class="num">必做</span></h3>
-          <p>每週要做兩次維京任務，週三這次一定做，建議有 &gt;<span class="num">300T</span> 金幣。<a class="ref" href="https://der46.github.io/cm-viking/#tribal/45k/1" target="_blank" rel="noopener">參考連結</a></p>
+          <h3><span data-i18n="vik.wedTitle">週三維京</span><span class="num" data-i18n="vik.wedTag">必做</span></h3>
+          <p><span data-i18n="vik.wedP">每週要做兩次維京任務，週三這次一定做，建議有 &gt;<span class="num">300T</span> 金幣。</span><a class="ref" href="https://der46.github.io/cm-viking/#tribal/45k/1" target="_blank" rel="noopener" data-i18n="common.ref">參考連結</a></p>
         </div>
         <div class="panel">
-          <h3>週日維京<span class="num">看情況</span></h3>
-          <p>除非金幣很多，否則跳過，金幣不夠別冒險。<a class="ref" href="https://der46.github.io/cm-viking/#sunday/60k/1" target="_blank" rel="noopener">參考連結</a></p>
+          <h3><span data-i18n="vik.sunTitle">週日維京</span><span class="num" data-i18n="vik.sunTag">看情況</span></h3>
+          <p><span data-i18n="vik.sunP">除非金幣很多，否則跳過，金幣不夠別冒險。</span><a class="ref" href="https://der46.github.io/cm-viking/#sunday/60k/1" target="_blank" rel="noopener" data-i18n="common.ref">參考連結</a></p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 資源分類 -->
+  <!-- 04 資源分類 -->
   <section class="block" id="resources">
     <div class="wrap">
-      <p class="eyebrow">04 資源分類</p>
-      <h2 class="title">三種資源，三種存法</h2>
-      <p class="intro">資源會換成轉，轉打成條，條再變回資源。分清楚哪些能久放、哪些會過期，才知道什麼時候該用、什麼時候該存。</p>
+      <p class="eyebrow" data-i18n="res.eyebrow">04 資源分類</p>
+      <h2 class="title" data-i18n="res.title">三種資源，三種存法</h2>
+      <p class="intro" data-i18n="res.intro">資源會換成轉，轉打成條，條再變回資源。分清楚哪些能久放、哪些會過期，才知道什麼時候該用、什麼時候該存。</p>
 
       <div class="shelf">
         <div class="col">
           <div class="col-head">
-            <h3>永久資源</h3>
-            <p>不會消失，是備用庫存的底</p>
-            <span class="life perm">保存期限：永久</span>
+            <h3 data-i18n="res.perm">永久資源</h3>
+            <p data-i18n="res.permSub">不會消失，是備用庫存的底</p>
+            <span class="life perm" data-i18n="res.permLife">保存期限：永久</span>
           </div>
           <ul class="items">
-            <li><div class="name">金幣</div><p class="tip">最重要的資源。高等級要留足維京用的金幣，建議存 <span class="num">200T</span>，最好 <span class="num">400T</span>。</p></li>
-            <li><div class="name">旋轉</div><p class="tip">盡量從 0 開始玩，讓轉數在資源與條之間循環。</p></li>
-            <li><div class="name">寶石</div><p class="tip">週一到週四用在小活動；週末買 3 倍雷神代幣、季卡箱，並留一部分應急。</p></li>
-            <li><div class="name">雷神代幣</div><p class="tip">很好的備用，建議存 <span class="num">40–50</span> 枚給新活動。非 VIP 帳號若 <span class="num">50+</span> 開局，輪盤可能重置，可在活動前小額課金避免。</p></li>
-            <li><div class="name">村莊套裝</div><p class="tip">高等級盡量不要開未開的套裝。</p></li>
-            <li><div class="name">寵物飼料</div><p class="tip">優先餵狐狸，不要浪費。</p></li>
-            <li><div class="name">卡牌中心<small>星星</small></div><p class="tip">星星換成箱子，留作緊急用。</p></li>
-            <li><div class="name">寵物服裝</div><p class="tip">留到最後當備用。</p></li>
+            <li><div class="name" data-i18n="r.coins">金幣</div><p class="tip" data-i18n="r.coinsTip">最重要的資源。高等級要留足維京用的金幣，建議存 <span class="num">200T</span>，最好 <span class="num">400T</span>。</p></li>
+            <li><div class="name" data-i18n="r.spins">旋轉</div><p class="tip" data-i18n="r.spinsTip">盡量從 0 開始玩，讓轉數在資源與條之間循環。</p></li>
+            <li><div class="name" data-i18n="r.gems">寶石</div><p class="tip" data-i18n="r.gemsTip">週一到週四用在小活動；週末買 3 顆雷神代幣、季卡箱，並留一部分應急。</p></li>
+            <li><div class="name" data-i18n="r.thor">雷神代幣</div><p class="tip" data-i18n="r.thorTip">很好的備用，建議存 <span class="num">40–50</span> 枚給新活動。非 VIP 帳號若 <span class="num">50+</span> 開局，輪盤可能重置，可在活動前小額課金避免。</p></li>
+            <li><div class="name" data-i18n="r.village">村莊套裝</div><p class="tip" data-i18n="r.villageTip">高等級盡量不要開未開的套裝。</p></li>
+            <li><div class="name" data-i18n="r.petFood">寵物飼料</div><p class="tip" data-i18n="r.petFoodTip">優先餵狐狸，不要浪費。</p></li>
+            <li><div class="name"><span data-i18n="r.cards">卡牌中心</span><small data-i18n="r.cardsSmall">星星</small></div><p class="tip" data-i18n="r.cardsTip">星星換成箱子，留作緊急用。</p></li>
+            <li><div class="name" data-i18n="r.costume">寵物服裝</div><p class="tip" data-i18n="r.costumeTip">留到最後當備用。</p></li>
           </ul>
         </div>
 
         <div class="col">
           <div class="col-head">
-            <h3>長期暫時資源</h3>
-            <p>會結束，但能撐好幾週</p>
-            <span class="life">保存期限：跨週</span>
+            <h3 data-i18n="res.long">長期暫時資源</h3>
+            <p data-i18n="res.longSub">會結束，但能撐好幾週</p>
+            <span class="life" data-i18n="res.longLife">保存期限：跨週</span>
           </div>
           <ul class="items">
-            <li><div class="name">藥水<small>魔法王國</small></div><p class="tip">最重要的暫時資源，整島可給 <span class="num">200</span> 萬以上的轉。一定優先做藥水地圖，並永遠保留部分獎勵給新活動。</p></li>
-            <li><div class="name">炸彈／鑰匙</div><p class="tip">炸彈用來升級樹，鑰匙留著應急。</p></li>
-            <li><div class="name">魔法進度禮包</div><p class="tip">清完島後可以先存著再用。</p></li>
-            <li><div class="name">賽季卡冊</div><p class="tip">每組爆套約 <span class="num">400–500k</span> 轉，目標是每季完成 <span class="num">3–4</span> 本。</p></li>
+            <li><div class="name"><span data-i18n="r.potion">藥水</span><small data-i18n="r.potionSmall">魔法王國</small></div><p class="tip"><span data-i18n="r.potionTip">最重要的暫時資源，一定優先洗藥水，並保留部分獎勵給下週新活動。</span><a class="ref" id="magicland-link" href="https://der46.github.io/cm-magicland/?lang=zh-TW#strategy" target="_blank" rel="noopener" data-i18n="common.ref">參考連結</a></p></li>
+            <li><div class="name" data-i18n="r.bomb">炸彈／鑰匙</div><p class="tip" data-i18n="r.bombTip">炸彈用來升級樹，鑰匙留著應急。</p></li>
+            <li><div class="name" data-i18n="r.pack">魔法進度禮包</div><p class="tip" data-i18n="r.packTip">清完島後可以先存著再用。</p></li>
+            <li><div class="name" data-i18n="r.album">賽季卡冊</div><p class="tip" data-i18n="r.albumTip">每組爆套約 <span class="num">400–500k</span> 轉，目標是每季完成 <span class="num">3–4</span> 本。</p></li>
           </ul>
         </div>
 
         <div class="col">
           <div class="col-head">
-            <h3>短期暫時資源</h3>
-            <p>當週結束就沒了，該用就用</p>
-            <span class="life">保存期限：當週</span>
+            <h3 data-i18n="res.short">短期暫時資源</h3>
+            <p data-i18n="res.shortSub">當週結束就沒了，該用就用</p>
+            <span class="life" data-i18n="res.shortLife">保存期限：當週</span>
           </div>
           <ul class="items">
-            <li><div class="name">成就獎勵</div><p class="tip">順便做，不刻意追。</p></li>
-            <li><div class="name">右上競賽<small>錦標賽</small></div><p class="tip">只追保底獎勵，不要花上百萬分衝前三。</p></li>
-            <li><div class="name">通行證</div><p class="tip">獎勵可以先存著。</p></li>
-            <li><div class="name">團隊獎勵</div><p class="tip">週六的城堡一定存著。</p></li>
-            <li><div class="name">右邊活動<small>首領、種植、合併任務</small></div><p class="tip">小活動的獎勵直接用；跨週的活動可以留一部分。</p></li>
-            <li><div class="name">維京任務<small>低村不適用</small></div><p class="tip">每週必做兩次，尤其是週三。</p></li>
+            <li><div class="name" data-i18n="r.achieve">成就獎勵</div><p class="tip" data-i18n="r.achieveTip">順便做，不刻意追。</p></li>
+            <li><div class="name"><span data-i18n="r.tourney">右上競賽</span><small data-i18n="r.tourneySmall">錦標賽</small></div><p class="tip" data-i18n="r.tourneyTip">只追保底獎勵，不要花上百萬分衝前三。</p></li>
+            <li><div class="name" data-i18n="r.pass">通行證</div><p class="tip" data-i18n="r.passTip">獎勵可以先存著。</p></li>
+            <li><div class="name" data-i18n="r.team">團隊獎勵</div><p class="tip" data-i18n="r.teamTip">週六的城堡一定存著。</p></li>
+            <li><div class="name"><span data-i18n="r.side">右邊活動</span><small data-i18n="r.sideSmall">首領、種植、合併任務</small></div><p class="tip" data-i18n="r.sideTip">小活動的獎勵直接用；跨週的活動可以留一部分。</p></li>
+            <li><div class="name"><span data-i18n="r.viking">維京任務</span><small data-i18n="r.vikingSmall">低村不適用</small></div><p class="tip" data-i18n="r.vikingTip">每週必做兩次，尤其是週三。</p></li>
           </ul>
         </div>
       </div>
@@ -577,62 +638,204 @@
 <section class="contact" id="contact" aria-labelledby="contact-title">
   <div class="wrap">
     <div>
-      <h2 id="contact-title">網頁有錯字或想補充內容</h2>
-      <p>歡迎直接找網頁開發者 CSL</p>
+      <h2 id="contact-title" data-i18n="contact.title">網頁有錯字或想補充內容</h2>
+      <p data-i18n="contact.p">歡迎直接找網頁開發者 CSL</p>
     </div>
-    <button class="btn btn-primary" type="button" id="open-contact">聯絡網頁開發者</button>
+    <button class="btn btn-primary" type="button" id="open-contact" data-i18n="contact.btn">聯絡網頁開發者</button>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
     <span>&copy; <span id="year">2026</span> 大佬群CSL</span>
-    <span>Coin Master 大佬群 · 非官方玩家教學</span>
+    <span data-i18n="footer.note">Coin Master 大佬群 · 非官方玩家教學</span>
   </div>
 </footer>
 
 <dialog id="contact-dialog" aria-labelledby="dlg-title">
   <div class="dlg">
     <div class="dlg-head">
-      <h2 id="dlg-title">透過 LINE 社群聯絡 CSL</h2>
-      <button class="x" type="button" id="close-contact" aria-label="關閉">
+      <h2 id="dlg-title" data-i18n="dlg.title">透過 LINE 社群聯絡 CSL</h2>
+      <button class="x" type="button" id="close-contact" aria-label="關閉" data-i18n-aria="dlg.close">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
       </button>
     </div>
     <ol class="steps">
-      <li>點下方按鈕，加入 LINE 社群<strong>「Coin Master 大佬群」</strong></li>
-      <li>在群組裡發訊息並標記 <span class="tag">@CSL</span></li>
-      <li>寫清楚是哪一段內容、想修改或補充什麼</li>
+      <li data-i18n="dlg.s1">點下方按鈕，加入 LINE 社群<strong>「Coin Master 大佬群」</strong></li>
+      <li data-i18n="dlg.s2">在群組裡發訊息並標記 <span class="tag">@CSL</span></li>
+      <li data-i18n="dlg.s3">寫清楚是哪一段內容、想修改或補充什麼</li>
     </ol>
     <a class="btn btn-primary" href="https://line.me/ti/g2/vFTIlDhsyEN9wo0SYbIpDBL9AsHbK-mbHTS5YA?utm_source=invitation&amp;utm_medium=link_copy&amp;utm_campaign=default" target="_blank" rel="noopener noreferrer">
-      加入 LINE 社群
+      <span data-i18n="dlg.join">加入 LINE 社群</span>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
     </a>
-    <p class="fine">會在新分頁開啟 LINE</p>
+    <p class="fine" data-i18n="dlg.fine">會在新分頁開啟 LINE</p>
   </div>
 </dialog>
 
 <script>
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  // 建議序列：每列 [次數, 倍率]，次數可以是範圍 [最少, 最多]；小計與總計由資料算出
+  /* ---------- i18n ---------- */
+  // 中文內容直接寫在 HTML 裡；載入時先存成中文字典，其他語言從 locales/<code>.json 讀
+  const LANGS = [
+    { code: 'zh-TW', label: '中文' },
+    { code: 'en', label: 'English' },
+    { code: 'vi', label: 'Tiếng Việt' },
+    { code: 'ja', label: '日本語' },
+    { code: 'ko', label: '한국어' },
+    { code: 'th', label: 'ไทย' },
+    { code: 'id', label: 'Bahasa Indonesia' },
+    { code: 'es', label: 'Español' },
+    { code: 'pt', label: 'Português' },
+  ];
+  const FALLBACK = 'zh-TW';
+  const STORE_KEY = 'cmbasic.lang';
+  const supported = new Set(LANGS.map((l) => l.code));
+
+  // 只在 JS 裡出現的中文字串
+  const ZH = {
+    'meta.title': document.title,
+    'meta.desc': document.querySelector('meta[name="description"]').content,
+    'seq.colMult': '倍率',
+    'seq.colCount': '次數',
+    'seq.colSub': '小計',
+    'seq.total': '總計（到 {n} 倍為止）',
+    'seq.untilSymbol': '直到符號連線',
+    'seq.untilHammer': '直到錘連線',
+    'seq.role': '序列',
+    'seq.dot': '第 {i} 個：{name}',
+    'seq.spins': '{n} 次',
+    'plan.hA': '序列 A',
+    'plan.hB': '序列 B',
+    'plan.hC': '序列 C',
+    'plan.sShort': '短回合',
+    'plan.sMid': '中等回合',
+    'plan.sLong': '長回合',
+    'plan.sInnov': '創新序列',
+    'plan.sStd': '標準序列',
+    'plan.avg': '平均回合',
+    'badge.cheapest': '最省',
+    'badge.highest': '最高',
+  };
+  document.querySelectorAll('[data-i18n]').forEach((el) => { ZH[el.dataset.i18n] ??= el.innerHTML; });
+  document.querySelectorAll('[data-i18n-aria]').forEach((el) => { ZH[el.dataset.i18nAria] ??= el.getAttribute('aria-label'); });
+
+  let dict = ZH;
+  let lang = FALLBACK;
+  const cache = new Map([[FALLBACK, ZH]]);
+  const t = (key, params = {}) => String(dict[key] ?? ZH[key] ?? key).replace(/\{(\w+)\}/g, (_, k) => params[k] ?? '');
+
+  function detectLang() {
+    const fromUrl = new URL(location.href).searchParams.get('lang');
+    if (fromUrl && supported.has(fromUrl)) return fromUrl;
+    try {
+      const saved = localStorage.getItem(STORE_KEY);
+      if (saved && supported.has(saved)) return saved;
+    } catch { /* 隱私模式 */ }
+    for (const tag of navigator.languages ?? [navigator.language]) {
+      const lower = String(tag).toLowerCase();
+      if (lower.startsWith('zh')) return 'zh-TW';
+      const base = lower.split('-')[0];
+      if (supported.has(base)) return base;
+    }
+    return FALLBACK;
+  }
+
+  async function loadDict(code) {
+    if (!cache.has(code)) {
+      const res = await fetch(`locales/${code}.json`);
+      if (!res.ok) throw new Error(`locale ${code}: ${res.status}`);
+      cache.set(code, await res.json());
+    }
+    return cache.get(code);
+  }
+
+  let langRequest = 0;
+  async function setLang(code, { save = true } = {}) {
+    if (!supported.has(code)) code = FALLBACK;
+    const id = ++langRequest;
+    let next;
+    try { next = await loadDict(code); } catch { code = FALLBACK; next = ZH; }
+    if (id !== langRequest) return;
+    dict = next;
+    lang = code;
+
+    document.documentElement.lang = code === 'zh-TW' ? 'zh-Hant-TW' : code;
+    document.title = t('meta.title');
+    document.querySelector('meta[name="description"]').content = t('meta.desc');
+    document.querySelectorAll('[data-i18n]').forEach((el) => { el.innerHTML = t(el.dataset.i18n); });
+    document.querySelectorAll('[data-i18n-aria]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
+    fitStamp();
+
+    const ml = document.getElementById('magicland-link');
+    const mlUrl = new URL(ml.href);
+    mlUrl.searchParams.set('lang', code);
+    ml.href = mlUrl.href;
+
+    document.getElementById('lang-current').textContent = LANGS.find((l) => l.code === code).label;
+    langMenu.querySelectorAll('button').forEach((b) => b.setAttribute('aria-current', String(b.dataset.lang === code)));
+
+    if (save) {
+      try { localStorage.setItem(STORE_KEY, code); } catch { /* ignore */ }
+      const url = new URL(location.href);
+      url.searchParams.set('lang', code);
+      history.replaceState(null, '', url);
+    }
+    renderSeq(index);
+  }
+
+  // 印章下方文字太長時壓縮到圈內
+  function fitStamp() {
+    const made = document.getElementById('stamp-made');
+    made.removeAttribute('textLength');
+    made.removeAttribute('lengthAdjust');
+    if (made.getComputedTextLength() > 64) {
+      made.setAttribute('textLength', '64');
+      made.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+    }
+  }
+
+  // 語言選單
+  const langBtn = document.getElementById('lang-btn');
+  const langMenu = document.getElementById('lang-menu');
+  langMenu.innerHTML = LANGS.map((l) => `<button type="button" lang="${l.code}" data-lang="${l.code}">${l.label}</button>`).join('');
+  function toggleMenu(open) {
+    langMenu.hidden = !open;
+    langBtn.setAttribute('aria-expanded', String(open));
+    if (open) langMenu.querySelector('[aria-current="true"]')?.focus();
+  }
+  langBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleMenu(langMenu.hidden); });
+  langMenu.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-lang]');
+    if (!b) return;
+    toggleMenu(false);
+    langBtn.focus();
+    setLang(b.dataset.lang);
+  });
+  document.addEventListener('click', (e) => { if (!e.target.closest('.lang')) toggleMenu(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !langMenu.hidden) { toggleMenu(false); langBtn.focus(); }
+  });
+
+  /* ---------- 建議序列 ---------- */
+  // 每列 [次數, 倍率]，次數可以是範圍 [最少, 最多]；小計與總計由資料算出
   const PLANS = {
     hammer: [
-      { name: '序列 A', badge: '最省', rows: [[5, 15], [5, 50], [5, 400], [5, 1500], [5, 6000]] },
-      { name: '序列 B', rows: [[15, 50], [10, 400], [10, 1500], [[5, 7], 6000]] },
-      { name: '序列 C', rows: [[10, 15], [15, 50], [10, 400], [10, 1500], [[5, 7], 6000]] },
+      { name: 'plan.hA', badge: 'badge.cheapest', rows: [[5, 15], [5, 50], [5, 400], [5, 1500], [5, 6000]] },
+      { name: 'plan.hB', rows: [[15, 50], [10, 400], [10, 1500], [[5, 7], 6000]] },
+      { name: 'plan.hC', rows: [[10, 15], [15, 50], [10, 400], [10, 1500], [[5, 7], 6000]] },
     ],
     symbol: [
-      { name: '短回合', sub: '170–190 次', badge: '最省', rows: [[80, 1], [30, 15], [30, 50], [30, 400], [15, 1500], [15, 6000]] },
-      { name: '中等回合', sub: '190–230 次', rows: [[[90, 100], 1], [15, 3], [30, 15], [30, 50], [30, 400], [15, 1500], [15, 6000]] },
-      { name: '長回合', sub: '230–270 次', rows: [[[110, 120], 1], [20, 2], [20, 3], [30, 15], [30, 50], [30, 400], [15, 1500], [15, 6000]] },
-      { name: '創新序列', sub: '長回合', rows: [[100, 1], [25, 15], [25, 50], [20, 15], [20, 50], [40, 400], [30, 1500], [20, 6000]] },
-      { name: '標準序列', sub: '平均回合', badge: '最高', rows: [[90, 1], [30, 15], [30, 50], [30, 400], [30, 1500], [30, 6000]] },
+      { name: 'plan.sShort', spins: '170–190', badge: 'badge.cheapest', rows: [[80, 1], [30, 15], [30, 50], [30, 400], [15, 1500], [15, 6000]] },
+      { name: 'plan.sMid', spins: '190–230', rows: [[[90, 100], 1], [15, 3], [30, 15], [30, 50], [30, 400], [15, 1500], [15, 6000]] },
+      { name: 'plan.sLong', spins: '230–270', rows: [[[110, 120], 1], [20, 2], [20, 3], [30, 15], [30, 50], [30, 400], [15, 1500], [15, 6000]] },
+      { name: 'plan.sInnov', sub: 'plan.sLong', rows: [[100, 1], [25, 15], [25, 50], [20, 15], [20, 50], [40, 400], [30, 1500], [20, 6000]] },
+      { name: 'plan.sStd', sub: 'plan.avg', badge: 'badge.highest', rows: [[90, 1], [30, 15], [30, 50], [30, 400], [30, 1500], [30, 6000]] },
     ],
   };
   const fmt = (n) => n.toLocaleString('en-US');
   const range = (lo, hi) => (lo === hi ? fmt(lo) : `${fmt(lo)}–${fmt(hi)}`);
-  const UNTIL = { symbol: '直到符號連線', hammer: '直到錘連線' };
 
   const track = document.getElementById('seq-track');
   const dotsBox = document.getElementById('seq-dots');
@@ -652,31 +855,33 @@
       tLo += lo * mult; tHi += hi * mult;
       return `<tr><td>${fmt(mult)}</td><td>${range(lo, hi)}</td><td class="sub">${range(lo * mult, hi * mult)}</td></tr>`;
     }).join('');
-    const badge = p.badge ? `<span class="badge">${p.badge}</span>` : '';
-    const sub = p.sub ? `<p class="plan-sub">${p.sub}</p>` : '';
-    return `<article class="plan" aria-roledescription="序列" aria-label="${i + 1} / ${total}">
-      <div class="plan-head"><h3>${p.name}</h3>${badge}</div>${sub}
+    const badge = p.badge ? `<span class="badge">${t(p.badge)}</span>` : '';
+    const subText = p.spins ? t('seq.spins', { n: p.spins }) : p.sub ? t(p.sub) : '';
+    const sub = subText ? `<p class="plan-sub">${subText}</p>` : '';
+    const until = t(group === 'hammer' ? 'seq.untilHammer' : 'seq.untilSymbol');
+    return `<article class="plan" aria-roledescription="${t('seq.role')}" aria-label="${i + 1} / ${total}">
+      <div class="plan-head"><h3>${t(p.name)}</h3>${badge}</div>${sub}
       <table>
-        <thead><tr><th scope="col">倍率</th><th scope="col">次數</th><th scope="col">小計</th></tr></thead>
-        <tbody>${body}<tr class="until"><td>${fmt(20000)}</td><td colspan="2">${UNTIL[group]}</td></tr></tbody>
-        <tfoot><tr><td colspan="2">總計（到 ${fmt(6000)} 倍為止）</td><td>${range(tLo, tHi)}</td></tr></tfoot>
+        <thead><tr><th scope="col">${t('seq.colMult')}</th><th scope="col">${t('seq.colCount')}</th><th scope="col">${t('seq.colSub')}</th></tr></thead>
+        <tbody>${body}<tr class="until"><td>${fmt(20000)}</td><td colspan="2">${until}</td></tr></tbody>
+        <tfoot><tr><td colspan="2">${t('seq.total', { n: fmt(6000) })}</td><td>${range(tLo, tHi)}</td></tr></tfoot>
       </table>
     </article>`;
   }
 
-  function render() {
+  function renderSeq(start = 0) {
     const list = PLANS[group];
     track.innerHTML = list.map((p, i) => planHTML(p, i, list.length)).join('');
-    dotsBox.innerHTML = list.map((p, i) => `<button type="button" aria-label="第 ${i + 1} 個：${p.name}"></button>`).join('');
+    dotsBox.innerHTML = list.map((p, i) => `<button type="button" aria-label="${t('seq.dot', { i: i + 1, name: t(p.name) })}"></button>`).join('');
     dotsBox.querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => go(i)));
-    track.scrollLeft = 0;
-    update(0);
+    track.scrollLeft = start * (track.clientWidth + GAP);
+    update(start);
   }
 
   function update(i) {
     const list = PLANS[group];
     index = Math.max(0, Math.min(list.length - 1, i));
-    nameEl.textContent = list[index].name;
+    nameEl.textContent = t(list[index].name);
     posEl.textContent = `${index + 1} / ${list.length}`;
     prevBtn.disabled = index === 0;
     nextBtn.disabled = index === list.length - 1;
@@ -708,16 +913,20 @@
       if (btn.dataset.group === group) return;
       group = btn.dataset.group;
       document.querySelectorAll('.seg button').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      render();
+      renderSeq(0);
     });
   });
-  render();
 
+  renderSeq(0);
+  const initial = detectLang();
+  if (initial !== FALLBACK) setLang(initial, { save: false });
+  else { langMenu.querySelector('[data-lang="zh-TW"]').setAttribute('aria-current', 'true'); fitStamp(); }
+
+  /* ---------- 聯絡對話框 ---------- */
   const dlg = document.getElementById('contact-dialog');
   const opener = document.getElementById('open-contact');
   opener.addEventListener('click', () => dlg.showModal());
   document.getElementById('close-contact').addEventListener('click', () => dlg.close());
-  // 點背景關閉
   dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
   dlg.addEventListener('close', () => opener.focus());
 </script>
