@@ -1,18 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- 淡橘底 + 三枚疊起的金幣：對應「存資源、備用庫存」 -->
   <rect width="64" height="64" rx="14" fill="#f6e6c8"/>
-
-  <!-- 底層金幣 -->
   <rect x="13" y="43" width="38" height="8" fill="#b8700f"/>
   <ellipse cx="32" cy="51" rx="19" ry="6" fill="#b8700f"/>
   <ellipse cx="32" cy="43" rx="19" ry="6" fill="#d98a1c"/>
-
-  <!-- 中層金幣 -->
   <rect x="11" y="33" width="38" height="8" fill="#b8700f"/>
   <ellipse cx="30" cy="41" rx="19" ry="6" fill="#b8700f"/>
   <ellipse cx="30" cy="33" rx="19" ry="6" fill="#d98a1c"/>
-
-  <!-- 頂層金幣 -->
   <rect x="15" y="22" width="38" height="8" fill="#b8700f"/>
   <ellipse cx="34" cy="30" rx="19" ry="6" fill="#b8700f"/>
   <ellipse cx="34" cy="22" rx="19" ry="6" fill="#f1b04c"/>
